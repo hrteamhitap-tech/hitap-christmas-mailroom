@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "hitap-christmas-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "a1da11fc-b382-4bcf-a2d4-2c50d4b133f8",
       "migrations_dir": "migrations"
     }
   ]

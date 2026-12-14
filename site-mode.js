@@ -1,1 +1,1 @@
-export const demoOnly=true
+export const demoOnly=false

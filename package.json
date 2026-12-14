@@ -1,0 +1,17 @@
+{
+  "name": "hitap-christmas-mailroom",
+  "version": "1.0.0",
+  "scripts": {
+    "setup": "node setup.mjs",
+    "dev": "wrangler dev",
+    "demo": "node mode.mjs demo",
+    "live": "node mode.mjs live",
+    "deploy": "wrangler deploy",
+    "migrate": "wrangler d1 migrations apply DB --remote"
+  },
+  "type": "module",
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  },
+  "private": true
+}

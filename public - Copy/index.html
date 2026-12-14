@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#8d211f"><meta name="robots" content="noindex,nofollow"><title>HITAP Christmas Mailroom</title><link rel="icon" href="/hitap-logo.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/holiday.css"></head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content">ข้ามไปยังเนื้อหา</a>
+<div class="snow-field wall-snow" aria-hidden="true"></div>
+<div class="vista" aria-hidden="true"><img src="/village.webp" fetchpriority="high" alt=""><div id="lamps"></div><div class="sleigh-flight"></div><b></b></div>
+<header class="masthead"><div class="wrap mast-inner">
+ <img src="/hitap-logo.png" alt="HITAP Foundation" width="122" height="66" translate="no">
+ <audio id="carols" preload="none"></audio>
+ <button id="sound" type="button" aria-pressed="false"><span aria-hidden="true">♫ </span><span data-en="Music">เพลง</span></button>
+ <button id="mix" aria-label="เครื่องเล่นเพลง" data-en-label="Music player" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h12M3 10h9M3 15h6M18 17V7l4 2"/><ellipse cx="15" cy="17" rx="3" ry="2.5"/></svg></button>
+ <section id="mixer" hidden><b id="track"></b><div class="shelf"><button id="previous-track" aria-label="เพลงก่อนหน้า" data-en-label="Previous track">⏮</button><button id="play-track">▶</button><button id="next-track" aria-label="เพลงถัดไป" data-en-label="Next track">⏭</button></div>
+ <label><span data-en="Music volume">เสียงเพลง</span><input type="range" min="0" max="100" id="volume"></label>
+ <label><input type="checkbox" id="effects"><span data-en="Sound effects">เสียงเอฟเฟกต์</span></label></section>
+ <div class="language-switch" role="group" aria-label="ภาษา" data-en-label="Language">
+  <button type="button" data-language="th" lang="th" aria-pressed="true">ไทย</button>
+  <button type="button" data-language="en" lang="en" aria-pressed="false">English</button>
+ </div>
+</div></header>
+<main id="main" class="wrap wall-layout">
+ <section class="intro" aria-labelledby="title">
+  <div class="intro-content">
+   <h1 id="title" lang="en" translate="no">HITAP Christmas<br> Mailroom</h1>
+   <p data-en="Send a holiday wish or a thank-you note to someone at HITAP, your team, or yourself.">ส่งคำอวยพรหรือคำขอบคุณให้เพื่อนที่ HITAP ทีมของคุณ หรือตัวคุณเอง</p>
+  </div>
+  <button type="button" class="primary" id="write"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="M3 6l9 6.5L21 6"/></svg><span data-en="Write a card">เขียนการ์ด</span></button>
+  <div id="stats"></div>
+ </section>
+ <section id="board" aria-labelledby="board-title">
+  <div class="board-toolbar"><div class="tools"><div><h2 id="board-title" tabindex="-1" data-en="Postcard wall">กำแพงโปสการ์ด</h2><div class="board-meta"><p id="count" role="status"></p><div id="preview-notice" class="preview-notice" hidden><span data-en="Demo">โหมดทดลอง</span><a href="/" data-en="Go to the live wall">ไปที่กำแพงจริง</a></div></div></div><div class="board-filters">
+   <label for="search"><span data-en="Search by name">ค้นหาด้วยชื่อ</span><input type="search" id="search" placeholder="ผู้ส่งหรือผู้รับ" data-en-placeholder="Sender or recipient" autocomplete="off"></label>
+   <label for="message-filter"><span data-en="Message type">ประเภทข้อความ</span><select id="message-filter"><option value="" data-en="All cards">การ์ดทั้งหมด</option><option value="wish" data-en="Holiday wishes">คำอวยพร</option><option value="thanks" data-en="Thank-you notes">คำขอบคุณ</option></select></label>
+  </div></div>
+  <div class="view-switch" role="group" aria-label="เลือกมุมมอง" data-en-label="Choose a view">
+   <button id="show-wall" type="button" aria-pressed="true" aria-controls="wall-view" data-en="Postcard wall">กำแพง</button>
+   <button id="show-santa" type="button" aria-pressed="false" aria-controls="santa-view" data-en="Santa’s delivery">ซานต้าส่งการ์ด</button>
+  </div>
+  </div>
+  <div class="shelf"><button type="button" id="dense" data-en="Compact" aria-pressed="false">มุมมองย่อ</button><button id="random" data-en="✦ Surprise me">✦ สุ่มอ่าน</button><button id="favorites" aria-pressed="false" data-en="♡ Favorites">♡ เก็บไว้</button><button id="mine" aria-pressed="false" data-en="Sent">ส่งแล้ว</button></div>
+  <button type="button" id="reuse" data-en="Write another with this design" hidden class="secondary">เขียนอีกใบด้วยแบบเดิม</button><div id="wall-view" class="board"><div id="cards" data-page-size="18" class="cards" aria-busy="true"></div><div id="empty" class="empty-mail" hidden><p id="empty-copy"></p><button id="first-card" type="button" class="primary" data-en="Write the first card">เขียนการ์ดใบแรก</button></div><nav id="pager" class="pager" aria-label="เปลี่ยนหน้าข้อความ" data-en-label="Postcard pages" hidden>
+   <button id="prev-page" type="button" disabled data-en="Previous page">หน้าก่อน</button>
+   <span id="page-status" role="status"></span>
+   <button id="next-page" type="button" data-en="Next page">หน้าถัดไป</button>
+  </nav></div>
+  <section id="santa-view" aria-label="ซานต้าส่งการ์ด" data-en-label="Santa’s delivery" hidden>
+   <div class="santa-scene">
+    <picture><source media="(max-width:670px)" srcset="/mail-night-small.webp"><img class="sleigh-scene" src="/mail-night.webp" alt="ภาพวาดซานต้าบนรถเลื่อนเหนือหมู่บ้านหิมะ" data-en-alt="Santa’s sleigh above a snowy village" width="1600" height="900" loading="lazy"></picture>
+
+    <div class="snow-field santa-snow" aria-hidden="true"></div>
+    <div id="falling-cards" aria-label="ของขวัญจากซานต้า" data-en-label="Cards from Santa"></div>
+    <div id="screen-show" hidden><div id="screen-card" class="postcard"></div><p id="screen-status"></p><button type="button" id="leave-tv" data-en="× Exit display" >× ออกจากจอ</button></div><p id="santa-status" role="status"></p>
+   </div>
+   <div class="santa-controls" aria-label="เปลี่ยนชุดของขวัญ" data-en-label="Delivery controls">
+    <button id="prev-cards" type="button" disabled data-en="Previous set">ชุดก่อน</button>
+    <label><select id="pace" aria-label="ความเร็ว" data-en-label="Delivery speed"><option value=".72" data-en="Slow">ช้า</option><option selected value="1" data-en="Normal">ปกติ</option><option value="1.35" data-en="Fast">เร็ว</option></select></label><button type="button" id="shuffle" data-en="Shuffle" >สุ่มชุดใหม่</button><button type="button" id="fullscreen" data-en="Full screen" >เต็มจอ</button><button type="button" id="tv" data-en="Display mode" >จอส่วนกลาง</button><span class="sky-tip" data-en="Tap a gift to read its card">แตะของขวัญเพื่อเปิดอ่านการ์ด</span><span id="santa-page" role="status"></span>
+    <button id="pause-deliveries" type="button" aria-pressed="false" data-en="Pause">หยุดชั่วคราว</button>
+    <button id="next-cards" type="button" data-en="Next set">ดูชุดถัดไป</button>
+   </div>
+   <section id="recent-deliveries" class="recent-deliveries" aria-labelledby="recent-title" hidden>
+    <h3 id="recent-title" data-en="Just delivered">การ์ดที่เพิ่งลอยผ่าน</h3><ul id="recent-list"></ul>
+   </section>
+  </section>
+  <p id="feedback" role="status"></p><button id="retry" type="button" hidden data-en="Try again">ลองโหลดอีกครั้ง</button>
+ </section>
+<a class="admin-link" href="/admin" data-en="Admin">ผู้ดูแลระบบ</a></main>
+<dialog id="composer" aria-labelledby="compose-title">
+ <div class="dialog-top"><h2 id="compose-title" data-en="Write a card">เขียนการ์ด</h2><button type="button" class="close" aria-label="ปิด" data-en-label="Close">×</button></div>
+ <form id="form" novalidate>
+  <div class="studio">
+   <section class="card-workspace" aria-label="พื้นที่เขียนการ์ด" data-en-label="Writing area">
+    <div id="postcard" class="postcard">
+     <div id="postcard-art" class="postcard-art">
+      <canvas id="postcard-scene" width="1080" height="420" aria-hidden="true"></canvas>
+      <div id="village-lights" class="village-lights" role="group" aria-label="เปิดไฟหมู่บ้าน" data-en-label="Village lights"></div>
+     </div>
+     <div class="postcard-paper">
+      <label class="postcard-to"><span data-en="To">ถึง</span><input name="to" required maxlength="40" placeholder="ชื่อคนหรือทีม…" data-en-placeholder="A person or team…" autocomplete="off"></label>
+      <label class="visually-hidden" for="wish-body"><span data-en="Message">ข้อความ</span></label>
+      <textarea id="wish-body" name="body" required maxlength="400" rows="3" placeholder="เขียนคำอวยพรหรือคำขอบคุณตรงนี้" data-en-placeholder="Write your wish or thank-you note here…"></textarea>
+      <div class="postcard-from-row">
+       <div><label class="postcard-from"><span data-en="From">จาก</span><input name="from" maxlength="35" placeholder="ชื่อของคุณ" data-en-placeholder="Your name"></label>
+        <small class="optional-name" data-en="Optional">ไม่บังคับ</small><canvas id="signature-pad" class="signature-pad" width="600" height="126" aria-label="วาดลายเซ็นด้วยเมาส์หรือนิ้ว" data-en-label="Draw your signature using a mouse or touch" hidden></canvas>
+       </div>
+       <canvas class="postcard-seal" id="postcard-seal" width="192" height="192" hidden></canvas>
+      </div>
+     </div>
+     <canvas id="sketch" class="drawing" width="1080" height="900"></canvas><div id="placement-zone" hidden aria-hidden="true"></div>
+     <div id="sticker-layer" class="sticker-layer" aria-label="ของตกแต่งบนการ์ด" data-en-label="Decorations on the card"></div>
+    </div>
+    <div class="edit-row shelf"><button type="button" id="undo-sticker" data-en="↶ Undo" disabled>↶ ย้อน</button><button type="button" id="redo" data-en="↷ Redo" disabled>↷ ทำซ้ำ</button><button type="button" id="clear-decor" data-en="Clear design" >ล้างของแต่ง</button><button type="button" id="fresh" data-en="Start over" >เริ่มใหม่</button></div><p id="overlap" hidden data-en="A decoration may cover your writing. Check the preview.">ของตกแต่งอาจบังข้อความ ลองดูตัวอย่างก่อนส่ง</p><p id="placement-status" role="status"></p>
+    <details class="writing-help"><summary data-en="Need a first line?">ช่วยเริ่มประโยค</summary>
+     <button type="button" data-starter="ขอบคุณที่อยู่ข้างกันในวันที่งานเยอะ " data-en-starter="Thank you for being there on the busiest days. " data-en="Thank you for being there…">ขอบคุณที่อยู่ข้างกัน…</button>
+     <button type="button" data-starter="ขอให้คริสต์มาสนี้มีเรื่องดี ๆ ให้ยิ้มได้ " data-en-starter="I hope this Christmas gives you plenty to smile about. " data-en="This Christmas, I hope…">ขอให้คริสต์มาสนี้…</button>
+     <button type="button" data-starter="ปีนี้สิ่งที่ฉันดีใจที่สุดคือ " data-en-starter="This year, I’m most grateful for " data-en="This year, I’m most grateful for…">ปีนี้สิ่งที่ฉันดีใจที่สุด…</button>
+    </details>
+   </section>
+   <aside class="studio-tools">
+    <nav class="editor-nav" aria-label="เครื่องมือแต่งการ์ด" data-en-label="Card editing tools">
+     <button type="button" data-editor="style" aria-controls="editor-style" aria-pressed="true" data-en="Design">แบบการ์ด</button>
+     <button type="button" data-editor="ornaments" aria-controls="editor-ornaments" aria-pressed="false" data-en="Decorations">ของตกแต่ง</button>
+     <button type="button" data-editor="seal" aria-controls="editor-seal" aria-pressed="false" data-en="Card seal">ตราบนการ์ด</button>
+    </nav>
+    <div class="editor-panel" id="editor-style">
+    <label><span data-en="Decoration sets">ชุดตกแต่ง</span><select id="preset"><option value="" data-en="Random style">สุ่มชุดตกแต่ง</option><option value="0">Classic Christmas</option><option value="1">Minimal Snow</option><option value="2">Vintage Letter</option><option value="3">Golden Luxury</option><option value="4">Cute Christmas</option><option value="5">Midnight Magic</option></select></label><button type="button" class="secondary" id="curate" data-en="✦ Surprise me">✦ สุ่มตกแต่ง</button>
+    <fieldset><legend data-en="Postcard design">ฉากโปสการ์ด</legend><div id="colors" class="colors theme-tiles"></div></fieldset>
+    <label><span data-en="Message type">ประเภทข้อความ</span><select name="kind"><option value="wish" data-en="Holiday wish">คำอวยพร</option><option value="thanks" data-en="Thank-you note">คำขอบคุณ</option></select></label>
+    <div class="postcard-choices">
+     <label><span data-en="Paper color">สีกระดาษ</span><select id="paper-tone"></select></label>
+     <label><span data-en="Border">ขอบกระดาษ</span><select id="postcard-border"></select></label>
+    </div>
+    <div class="postcard-choices">
+     <label><span data-en="Lettering">ตัวอักษร</span><select id="lettering"><option value="print" data-en="Print">ตัวพิมพ์</option><option value="hand" data-en="Handwriting">ลายมือ</option><option value="book" data-en="Classic">คลาสสิก</option></select></label>
+     <label><span data-en="Texture">พื้นผิว</span><select id="texture"><option value="grain" data-en="Cotton">ผ้าฝ้าย</option><option value="linen" data-en="Linen">ลินิน</option><option value="smooth" data-en="Smooth">เรียบ</option></select></label>
+    </div>
+    <label class="check"><input type="checkbox" id="foil"><span data-en="Gold foil lettering">ชื่อผู้รับฟอยล์ทอง</span></label>
+    <p id="village-hint" class="sticker-hint" data-en="Tap the windows to turn the village lights on or off.">แตะหน้าต่างเพื่อเปิดหรือปิดไฟในหมู่บ้าน</p>
+    </div>
+    <div class="editor-panel" id="editor-ornaments" hidden>
+     <div class="ornament-head"><span id="sticker-count" role="status"></span></div>
+     <p id="recommended-title" data-en="For this design">เข้ากับแบบการ์ดนี้</p>
+     <div id="recommended-stickers" class="sticker-grid" aria-labelledby="recommended-title"></div>
+     <div id="specials" class="sticker-grid"></div>
+     <div class="shelf"><button type="button" id="pen" aria-pressed="false" data-en="Draw">วาดรูป</button><input id="pen-color" aria-label="สีปากกา" data-en-label="Pen color" type="color" value="#ab2535"><button type="button" id="erase" data-en="Clear drawing">ล้างภาพวาด</button></div>
+     <details class="sticker-drawer">
+      <summary data-en="All decorations">ของตกแต่งทั้งหมด</summary>
+     <p class="sticker-hint" data-en="Drag a decoration or choose a spot on the card. You can use any design more than once.">ลากภาพได้ทั้งบนฉากและกระดาษ ใช้รูปเดิมซ้ำได้</p>
+     <div id="sticker-picker" class="sticker-grid"></div>
+     </details>
+     <div id="sticker-tools" class="sticker-tools" hidden>
+      <button id="rotate-sticker" type="button" aria-label="หมุนสติกเกอร์" data-en-label="Rotate decoration" data-en="Rotate">หมุน</button>
+      <button id="shrink-sticker" type="button" aria-label="ย่อสติกเกอร์" data-en-label="Shrink decoration" data-en="Shrink">ย่อ</button>
+      <button id="grow-sticker" type="button" aria-label="ขยายสติกเกอร์" data-en-label="Enlarge decoration" data-en="Enlarge">ขยาย</button>
+      <label class="ornament-slider"><span data-en="Size">ขนาด</span><input id="sticker-size" value="15" type="range" step="0.1" min="8" max="30"></label>
+      <label class="ornament-slider"><span data-en="Angle">มุมหมุน</span><input id="sticker-angle" type="range" min="-180" max="180"></label>
+      <button id="tap-place" class="secondary" type="button" aria-pressed="false" data-en="Place on the card">แตะวางบนการ์ด</button>
+      <button id="locate-sticker" type="button" data-en="Find on card">ดูภาพที่เลือกบนการ์ด</button>
+      <button type="button" id="duplicate" data-en="Duplicate">ทำสำเนา</button><button id="move-sticker" type="button" data-en="Move to paper">ย้ายไปที่กระดาษ</button>
+      <button id="layer-sticker" type="button" data-en="Bring to front">ไว้ด้านหน้า</button>
+      <button id="back-sticker" type="button" data-en="Send to back">ไว้ด้านหลัง</button>
+      <button id="remove-sticker" type="button" aria-label="ลบสติกเกอร์" data-en-label="Remove decoration" data-en="Remove">ลบ</button>
+     </div>
+    </div>
+    <div class="editor-panel" id="editor-seal" hidden>
+     <div class="postcard-choices">
+      <label><span data-en="Seal design">ตราครั่ง</span><select id="seal-shape"></select></label>
+      <label><span data-en="Wax color">สีครั่ง</span><select id="seal-color"></select></label>
+      <div class="seal-workbench">
+       <canvas id="seal-preview" class="postcard-seal" width="192" height="192" aria-hidden="true"></canvas>
+       <button id="press-seal" type="button" class="secondary" data-en="Press seal">ประทับตรา</button>
+       <button id="remove-seal" type="button" class="secondary" data-en="Remove seal" hidden>เอาตราออก</button>
+      </div><p id="seal-status" role="status"></p>
+     </div>
+    <details class="sticker-drawer"><summary data-en="Signature">ลายเซ็น</summary>
+     <div class="postcard-choices">
+      <label><span data-en="Ink color">สีหมึก</span><select id="signature-ink"></select></label>
+      <div class="signature-actions"><button id="sign-card" type="button" aria-controls="signature-pad" aria-expanded="false" data-en="Sign the card">เขียนลายเซ็น</button><button id="clear-signature" type="button" disabled data-en="Clear">ล้าง</button></div>
+     </div>
+    </details>
+    </div>
+   </aside>
+  </div>
+  <div class="compose-footer">
+   <p class="privacy" id="posting-notice" data-en="Anyone with the event link can read this card.">ทุกคนที่มีลิงก์กิจกรรมสามารถอ่านข้อความนี้ได้</p>
+   <div class="actions"><p id="send-status" role="status"></p><div class="action-buttons">
+    <button id="download-draft" type="button" class="secondary" data-en="Save JPG">บันทึก JPG</button>
+    <button type="submit" class="primary" data-en="Preview →">ดูตัวอย่าง →</button>
+   </div></div>
+  </div>
+ </form>
+</dialog>
+<dialog id="reader" aria-labelledby="kind">
+ <div class="dialog-top"><h2 id="kind"></h2><button type="button" class="close" aria-label="ปิด" data-en-label="Close" autofocus>×</button></div>
+ <section id="read-postcard" class="postcard" aria-label="โปสการ์ด" data-en-label="Postcard"></section>
+ <div class="shelf read-nav"><button type="button" id="back-note" data-en="‹ Previous" >‹ ก่อนหน้า</button><span id="position"></span><button type="button" id="next-note" data-en="Next ›" >ถัดไป ›</button></div><section class="response-box"><div id="identity" hidden>
+  <label for="nickname" data-en="Nickname (optional)">ชื่อที่ใช้กดอีโมจิ (ไม่บังคับ)</label>
+  <input id="nickname" maxlength="30" autocomplete="off" placeholder="ชื่อเล่น" data-en-placeholder="Nickname" aria-describedby="sharing-note">
+  <p id="sharing-note" data-en="Your name and emoji are saved and visible to anyone with the link. Tap again to remove.">ระบบจะบันทึกชื่อและอีโมจิให้ทุกคนที่มีลิงก์เห็น กดซ้ำเพื่อถอนออก</p>
+  <p id="private-note" hidden data-en="This test card and its reactions are only visible until you refresh.">การ์ดที่คุณทดลองส่งและอีโมจิบนใบนี้เห็นได้เฉพาะในหน้านี้จนกว่าจะรีเฟรช</p>
+  <label><input type="checkbox" id="remember-name" checked><span data-en="Remember on this device">จำชื่อในเครื่องนี้</span></label><div class="shelf"><button type="button" id="anonymous" data-en="Anonymous" >ไม่ระบุชื่อ</button><button type="button" id="confirm-name" data-en="Confirm" >ยืนยัน</button><button type="button" id="cancel-name" data-en="Cancel" >ยกเลิก</button></div></div><div class="shelf" id="reactions"></div>
+  <p id="response-status" role="status"></p>
+  <details id="who"><summary></summary><div id="people"></div></details>
+ </section>
+ <div class="reader-actions"><button type="button" id="change-name" data-en="Edit name" >เปลี่ยนชื่อ</button><button type="button" id="report" data-en="Report" >แจ้งปัญหา</button><p id="download-status" role="status"></p><button id="download-note" type="button" class="secondary" data-en="Save JPG">บันทึก JPG</button></div>
+</dialog>
+<dialog id="proof"><div class="dialog-top"><h2 data-en="Card preview">ตัวอย่างก่อนส่ง</h2><button class="close" aria-label="แก้ไข" data-en-label="Edit">×</button></div><div class="postcard" id="proof-card"></div><div class="shelf"><button type="button" id="edit-again" data-en="Edit" >แก้ไข</button><button type="button" id="direct" data-en="Send now" >ส่งทันที</button><button type="button" id="enclose" data-en="Envelope →" >ใส่ซอง →</button></div></dialog><dialog id="dispatch" aria-labelledby="dispatch-title">
+ <div class="dialog-top"><h2 id="dispatch-title" data-en="Send your card">ส่งการ์ด</h2><button class="close" aria-label="กลับไปแก้ไข" data-en-label="Back to editing">×</button></div>
+ <div class="post-stage"><div id="box">HITAP</div><div id="letter"><span></span><canvas width="192" height="192" id="wax" class="postcard-seal" hidden></canvas></div></div>
+ <div id="envelopes" class="shelf"><button data-paper="#f3deb2" aria-pressed="true" data-en="Cream">ครีม</button><button data-paper="#9b233a" aria-pressed="false" data-en="Berry">แดง</button><button data-paper="#285b4a" aria-pressed="false" data-en="Pine">เขียวสน</button></div>
+ <div class="shelf"><button id="skip" data-en="Skip & send">ข้ามและส่งเลย</button><button id="stamp" data-en="Seal envelope">ประทับตราปิดซอง</button><button id="drop" hidden data-en="Post in mailbox">หย่อนลงตู้</button></div></dialog>
+<script type="module" src="/app.js"></script></body></html>
